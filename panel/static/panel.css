@@ -1,0 +1,33 @@
+/* Layout of the control panel. Colors and components come from design/. */
+body { margin: 0; }
+[hidden] { display: none !important; }
+.cp { display: flex; flex-direction: column; gap: var(--space-4); padding: var(--space-6); max-width: 1280px; margin: 0 auto; box-sizing: border-box; }
+.cp-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2) var(--space-4); }
+.cp-head h1 { margin: 0; }
+.cp-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+.cp-inline { display: inline-flex; align-items: center; gap: var(--space-2); }
+.cp-grid { display: grid; grid-template-columns: minmax(280px, 380px) minmax(0, 1fr); gap: var(--space-4); align-items: start; }
+.cp-col, .cp-stack { display: flex; flex-direction: column; gap: var(--space-4); min-width: 0; }
+.cp-text { margin: 0; overflow-wrap: anywhere; }
+.cp-fault { color: var(--signal-fault); }
+.cp-check { display: flex; align-items: center; gap: var(--space-2); }
+.cp-check input { accent-color: var(--copper); width: 16px; height: 16px; margin: 0; }
+.cp-check input:focus-visible, .edl-log:focus-visible, .cp-table:focus-visible { outline: 2px solid var(--copper); outline-offset: 2px; }
+.cp-job { display: flex; align-items: center; gap: var(--space-4); }
+.cp-job .edl-progress { flex: 1; min-width: 0; }
+.cp-table { max-height: 420px; overflow: auto; }
+.cp-table thead th { position: sticky; top: 0; z-index: 1; background: var(--mask-800); }
+.cp-table td:last-child { text-align: right; }
+.edl-log__line > span { min-width: 0; overflow-wrap: anywhere; }
+.cp-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* The path a session takes: the trace fills with copper up to the current state */
+.cp-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-1); list-style: none; margin: 0; padding: 0; font-size: 12px; line-height: 16px; color: var(--silk-muted); }
+.cp-steps li { border-top: 4px solid var(--mask-600); padding-top: var(--space-1); }
+.cp-steps li.done { border-color: var(--copper); }
+.cp-steps li[aria-current] { color: var(--silk); font-weight: 600; }
+
+@media (max-width: 860px) {
+  .cp { padding: var(--space-4); }
+  .cp-grid { grid-template-columns: minmax(0, 1fr); }
+}

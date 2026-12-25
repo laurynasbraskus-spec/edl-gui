@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EDL control panel</title>
+<link rel="stylesheet" href="/design/tokens.css">
+<link rel="stylesheet" href="/design/components.css">
+<link rel="stylesheet" href="/panel.css">
+<script src="/app.js" defer></script>
+</head>
+<body class="edl-root">
+<main class="cp">
+  <header class="cp-head">
+    <h1 class="edl-type-display">EDL control panel</h1>
+    <span class="cp-row">
+      <span class="edl-chip" id="chip" role="status">Connecting</span>
+      <button class="edl-btn" type="button" id="theme">Theme</button>
+    </span>
+  </header>
+
+  <section class="edl-panel cp-sim" id="sim" hidden aria-labelledby="sim-t">
+    <div class="edl-panel__head"><h2 class="edl-panel__title" id="sim-t">Simulated phone</h2></div>
+    <div class="edl-panel__body cp-row">
+      <button class="edl-btn" type="button" data-sim="plug_android">Plug in Android</button>
+      <button class="edl-btn" type="button" data-sim="plug_edl">Plug in EDL</button>
+      <button class="edl-btn" type="button" data-sim="plug_memory_dump">Plug in crashed</button>
+      <button class="edl-btn" type="button" data-sim="unplug">Unplug</button>
+      <label class="cp-inline"><span class="edl-label">Failure</span>
+        <select class="edl-input" id="sim-fault">
+          <option value="none">None</option>
+          <option value="loader">Reject loader</option>
+          <option value="read">Fail reads</option>
+          <option value="hang">Stop answering</option>
+        </select></label>
+    </div>
+  </section>
+
+  <div class="cp-grid">
+    <div class="cp-col">
+      <section class="edl-panel" aria-labelledby="dev-t">
+        <div class="edl-panel__head"><h2 class="edl-panel__title" id="dev-t">Device</h2></div>
+        <div class="edl-panel__body cp-stack">
+          <ol class="cp-steps" id="steps">
+            <li data-step="edl">EDL 9008</li><li data-step="sahara">Sahara</li><li data-step="firehose">Firehose</li>
+          </ol>
+          <p class="cp-text" id="hint"></p>
+          <p class="cp-text cp-fault" id="message" role="alert" hidden></p>
+          <dl class="edl-kv" id="info"></dl>
+          <div class="cp-row" id="actions"></div>
+        </div>
+      </section>
+
+      <section class="edl-panel" aria-labelledby="auto-t">
+        <div class="edl-panel__head"><h2 class="edl-panel__title" id="auto-t">Loader and automation</h2></div>
+        <div class="edl-panel__body cp-stack">
+          <div class="edl-field">
+            <label class="edl-label" for="loader">Firehose loader</label>
+            <select class="edl-input" id="loader"></select>
+            <span class="edl-hint" id="loader-hint"></span>
+          </div>
+          <label class="cp-check"><input type="checkbox" id="auto_connect"> Connect when a device appears in EDL</label>
+          <label class="cp-check"><input type="checkbox" id="auto_load"> Load the loader when Sahara is ready</label>
+        </div>
+      </section>
+    </div>
+
+    <div class="cp-col">
+      <section class="edl-panel" id="job" hidden aria-label="Running job">
+        <div class="edl-panel__body cp-job">
+          <div class="edl-progress" id="job-p">
+            <div class="edl-progress__meta"><strong id="job-name"></strong><span id="job-num"></span></div>
+            <div class="edl-progress__track" id="job-bar" role="progressbar" aria-labelledby="job-name"
+                 aria-valuemin="0" aria-valuemax="100"><div class="edl-progress__fill" id="job-fill"></div></div>
+          </div>
+          <button class="edl-btn" type="button" id="cancel">Cancel</button>
+        </div>
+      </section>
+
+      <section class="edl-panel" aria-labelledby="part-t">
+        <div class="edl-panel__head">
+          <h2 class="edl-panel__title" id="part-t">Partitions</h2>
+          <span class="cp-row"><span class="edl-chip" id="slot" hidden></span>
+          <button class="edl-btn" type="button" id="refresh">Refresh</button></span>
+        </div>
+        <div class="edl-panel__body cp-stack">
+          <p class="cp-text" id="saved" role="status" hidden></p>
+          <p class="cp-text" id="part-empty"></p>
+          <div class="edl-table-wrap cp-table" id="part-wrap" hidden tabindex="0" role="region" aria-labelledby="part-t">
+            <table class="edl-table">
+              <thead><tr><th class="num">LUN</th><th>Name</th><th class="num">Start sector</th>
+                <th class="num">Size</th><th><span class="cp-sr">Action</span></th></tr></thead>
+              <tbody id="rows"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="edl-panel" aria-labelledby="log-t">
+        <div class="edl-panel__head"><h2 class="edl-panel__title" id="log-t">Log</h2></div>
+        <div class="edl-panel__body"><div class="edl-log" id="log" role="log" tabindex="0" aria-labelledby="log-t"></div></div>
+      </section>
+    </div>
+  </div>
+</main>
+</body>
+</html>
